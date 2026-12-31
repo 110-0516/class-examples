@@ -16,6 +16,10 @@ pre { white-space: pre-wrap; background: #f4f6f9; border-radius: 8px; padding: 1
 .btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .btns a, button { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 8px; border: 2px solid #14407a; background: #14407a; color: #fff; text-decoration: none; cursor: pointer; }
 button { background: #fff; color: #14407a; }
+.dl { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 320px; min-height: 54px; margin-top: 16px; padding: 14px 24px; font-size: 18px; font-weight: 700; background: #14407a; color: #fff; text-decoration: none; border-radius: 10px; }
+.dl:hover { background: #0e2f5b; }
+.dl:focus-visible { outline: 3px solid #f2b01e; outline-offset: 2px; }
+@media (max-width: 600px) { .dl { max-width: none; } }
 </style>
 </head>
 <body>
@@ -23,11 +27,12 @@ button { background: #fff; color: #14407a; }
 <h1>예시를 골라<br>나만의 것으로 바꿔 보세요</h1>
 <div class="how"><h2>따라 하는 순서</h2><ol>
 <li>아래 예시를 열어 보고 하나를 고릅니다.</li>
-<li>선생님이 알려준 ZIP을 받아 압축을 풉니다.</li>
+<li>아래 버튼으로 실습 파일을 받아 압축을 풉니다.</li>
 <li>그 폴더를 Antigravity 프로젝트로 추가합니다.</li>
 <li>요청 문장을 복사해 [ ] 안을 바꾸고 보냅니다.</li>
 <li>파일을 더블클릭해 결과를 확인합니다.</li></ol>
-<b>전화번호, 주소, 학번은 넣지 마세요.</b></div>
+<b>전화번호, 주소, 학번은 넣지 마세요.</b>
+<a class="dl" href="class-examples.zip" download>실습 파일 받기</a></div>
 <article><p class="kind">예시 1 · 소개하기</p><h2>자기소개 홈페이지</h2><p>글과 사진을 보기 좋게 보여줍니다.</p>
 <pre>1-profile.html을 읽고 구성은 유지하면서 바꿔줘.
 - 이름(별명): [이름], 전공: [전공]
