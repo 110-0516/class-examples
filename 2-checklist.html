@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 공부 습관 체크리스트</title>
+<style>
+:root { --main: #1f6fd1; --soft: #e8f1fc; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f8fb; color: #1c2430; line-height: 1.6; word-break: keep-all;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+main { max-width: 640px; margin: auto; padding: 24px 16px 60px; }
+h1 { font-size: 26px; margin: 0; }
+fieldset, #result { background: #fff; border: 1px solid #d9dfe7; border-radius: 12px; padding: 16px; margin: 14px 0; }
+fieldset.miss { border: 2px solid #b3261e; }
+legend { font-weight: 700; padding: 0 6px; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opts label { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; border: 1px solid #8b95a3; border-radius: 8px; cursor: pointer; }
+.opts label:has(:checked) { background: var(--soft); border-color: var(--main); font-weight: 700; }
+button { font: inherit; font-weight: 700; padding: 12px 20px; border: 0; border-radius: 10px; background: var(--main); color: #fff; cursor: pointer; }
+.track { height: 20px; background: var(--soft); border-radius: 6px; margin-bottom: 14px; }
+.track div { height: 100%; background: var(--main); border-radius: 6px; }
+#error { color: #b3261e; font-weight: 700; }
+.big { font-size: 40px; font-weight: 700; color: var(--main); }
+.sub { color: #56606e; font-size: 14px; }
+</style>
+</head>
+<body>
+<div style="background:#26303d;padding:8px 16px;font-size:14px"><a href="index.html" style="color:#fff">← 예시 모음으로</a></div>
+<main>
+<h1>나의 공부 습관 체크리스트</h1>
+<p>최근 1주일을 떠올리며 골라 주세요. <b id="count" aria-live="polite"></b></p>
+<form id="form"></form>
+<p id="error" role="alert"></p>
+<button id="go" type="button">결과 보기</button>
+<div id="result" tabindex="-1" hidden></div>
+<p class="sub">수업용 예시이며 공식 학습 진단이 아닙니다. 답변은 저장되거나 전송되지 않습니다.</p>
+</main>
+<script>
+/* ===== 질문은 여기서 바꾸세요: [분야, 질문] =====
+   "예"가 좋은 습관이 되도록 질문을 적어야 점수가 맞습니다. */
+const QUESTIONS = [
+  ["계획", "공부를 시작하기 전에 오늘 할 분량을 정했다"],
+  ["계획", "시험이나 과제 일정을 미리 플래너에 적었다"],
+  ["계획", "계획이 밀렸을 때 다음 날 일정으로 다시 조정했다"],
+  ["집중", "공부할 때 스마트폰 알림을 끄거나 멀리 두었다"],
+  ["집중", "한 번에 한 과목이나 한 가지 과제에만 집중했다"],
+  ["집중", "정해진 시간 동안 딴짓하지 않고 공부를 이어 갔다"],
+  ["복습", "배운 내용을 그날 안에 짧게라도 다시 보았다"],
+  ["복습", "틀리거나 헷갈린 문제의 이유를 확인했다"],
+  ["복습", "중요한 내용을 내 말로 정리하거나 떠올려 보았다"]
+];
+/* ===== 점수와 조언도 바꿀 수 있어요 ===== */
+const CHOICES = [["예", 2], ["가끔", 1], ["아니요", 0]];
+const TIPS = {
+  "계획": "공부 전에 오늘 끝낼 분량 한 가지만 먼저 적어 보세요.",
+  "집중": "공부할 25분 동안 스마트폰을 손이 닿지 않는 곳에 두어 보세요.",
+  "복습": "공부가 끝나면 배운 핵심 세 줄만 가볍게 다시 읽어 보세요."
+};
+const LEVELS = [[80, "공부 습관이 잘 잡혀 있어요."], [50, "잘하고 있어요. 약한 분야를 챙겨 보세요."], [0, "쉬운 습관 하나부터 시작해 보세요."]];
+
+const $ = id => document.getElementById(id), N = QUESTIONS.length;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+QUESTIONS.forEach(([area, q], i) => {
+  const f = el("fieldset"), box = el("div", "", "opts");
+  f.append(el("legend", `${i + 1}. ${q}`), box);
+  CHOICES.forEach(([t, s]) => { const l = el("label"), r = el("input"); r.type = "radio"; r.name = "q" + i; r.value = s; l.append(r, t); box.append(l); });
+  $("form").append(f);
+});
+const answers = () => QUESTIONS.map((_, i) => { const r = document.querySelector(`[name=q${i}]:checked`); return r ? Number(r.value) : null; });
+const count = () => $("count").textContent = `${answers().filter(a => a !== null).length} / ${N} 완료`;
+$("form").onchange = e => { e.target.closest("fieldset").classList.remove("miss"); $("error").textContent = ""; $("result").hidden = true; count(); };
+count();
+
+$("go").onclick = () => {
+  const a = answers(), sets = document.querySelectorAll("fieldset");
+  sets.forEach((f, i) => f.classList.toggle("miss", a[i] === null));
+  const left = a.filter(v => v === null).length;
+  if (left) { $("result").hidden = true; $("error").textContent = `아직 ${left}개를 고르지 않았어요. 빨간 칸을 확인해 주세요.`; sets[a.indexOf(null)].scrollIntoView({ block: "center" }); return; }
+  $("error").textContent = "";
+  const top = Math.max(...CHOICES.map(c => c[1]));
+  const pct = list => Math.round(list.reduce((s, v) => s + v, 0) / (list.length * top) * 100);
+  const areas = [...new Set(QUESTIONS.map(q => q[0]))].map(n => [n, pct(a.filter((_, i) => QUESTIONS[i][0] === n))]);
+  const total = pct(a), low = Math.min(...areas.map(v => v[1])), R = $("result");
+  R.replaceChildren(el("h2", "나의 결과"), el("div", total + "점", "big"), el("p", LEVELS.find(l => total >= l[0])[1]));
+  areas.forEach(([n, p]) => { const t = el("div", "", "track"), b = el("div"); b.style.width = p + "%"; t.append(b); R.append(el("div", `${n}: ${p}점`), t); });
+  if (low === 100) R.append(el("p", "모든 분야가 만점이에요. 지금처럼 유지해 보세요."));
+  else areas.filter(v => v[1] === low).forEach(([n]) => R.append(el("p", `먼저 챙길 분야는 ${n}: ${TIPS[n] || "작은 것부터 바꿔 보세요."}`)));
+  R.hidden = false; R.focus({ preventScroll: true }); R.scrollIntoView();
+};
+</script>
+</body>
+</html>

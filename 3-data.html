@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 공부 연구소</title>
+<style>
+/* ===== 색을 바꾸려면 아래 값만 고치세요 ===== */
+:root {
+  --main: #1f6fd1;      /* 대표 색 */
+  --main-soft: #e8f1fc; /* 연한 대표 색 */
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #1c2430;
+  --sub: #56606e;
+  --line: #d9dfe7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; }
+header { background: var(--card); border-bottom: 1px solid var(--line); }
+.top { max-width: 960px; margin: auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: inherit; text-decoration: none; }
+.brand .logo { height: 40px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { padding: 10px 12px; border-radius: 8px; color: var(--text); text-decoration: none; }
+nav a[aria-current] { background: var(--main-soft); color: var(--main); font-weight: 700; }
+main { max-width: 960px; margin: auto; padding: 24px 16px 60px; }
+section[hidden], [hidden] { display: none !important; }
+.hero { position: relative; overflow: hidden; text-align: center; padding: 110px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.hero .logo { position: absolute; height: 300px; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: .09; }
+.hero > div { position: relative; }
+.hero h1 { font-size: clamp(26px, 6vw, 42px); line-height: 1.3; margin: 0 0 12px; }
+button, .btn { display: inline-block; font: inherit; font-weight: 700; padding: 11px 18px; border: 0; border-radius: 10px; background: var(--main); color: #fff; cursor: pointer; text-decoration: none; }
+button.light { background: var(--main-soft); color: var(--main); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-top: 16px; }
+.card h2 { font-size: 19px; margin: 0 0 12px; }
+#drop { text-align: center; border: 2px dashed var(--main); }
+#drop.over { background: var(--main-soft); }
+#msg { font-weight: 700; margin: 12px 0 0; }
+#msg.error { color: #b3261e; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+.pick { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.pick label { font-size: 14px; color: var(--sub); }
+select, input[type=number] { display: block; font: inherit; padding: 9px; border: 1px solid #8b95a3; border-radius: 8px; background: #fff; color: var(--text); min-width: 130px; }
+svg.chart { width: 100%; height: auto; display: block; }
+.track { background: var(--main-soft); border-radius: 0 6px 6px 0; height: 24px; margin: 4px 0 14px; }
+.track div { background: var(--main); height: 100%; border-radius: 0 6px 6px 0; }
+.sub { color: var(--sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<div style="background:#26303d;padding:8px 16px;font-size:14px"><a href="index.html" style="color:#fff">← 예시 모음으로</a></div>
+<header><div class="top">
+  <a class="brand" href="#home"><img class="logo" src="logo.png" alt=""> <span>우리 반 공부 연구소</span></a>
+  <!-- ===== 카테고리: 이름을 바꾸려면 글자만 고치세요 ===== -->
+  <nav aria-label="주 메뉴">
+    <a href="#home">홈</a>
+    <a href="#about">소개</a>
+    <a href="#library">자료실</a>
+    <a href="#data">데이터 분석</a>
+    <a href="#contact">문의</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <img class="logo" src="logo.png" alt="">
+    <div>
+      <h1>공부를 오래 하면<br>점수가 높을까?</h1>
+      <p>데이터를 올리고 직접 확인해 보세요.</p>
+      <a class="btn" href="#data">데이터 분석하기</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" hidden><div class="card">
+  <h2>소개</h2>
+  <p>우리 반의 공부시간과 시험점수를 데이터로 알아보는 홈페이지입니다.</p>
+  <p>만든 사람: (이름을 적으세요)</p>
+</div></section>
+
+<section id="library" hidden><div class="card">
+  <h2>자료실</h2>
+  <p>수업 자료를 소개하는 곳입니다. (내용을 적으세요)</p>
+</div></section>
+
+<section id="data" hidden>
+  <div class="card" id="drop">
+    <h2>CSV 파일 올리기</h2>
+    <p>파일을 여기에 끌어다 놓거나 선택하세요.</p>
+    <button id="choose">파일 선택</button>
+    <button id="sample" class="light">연습 데이터로 보기</button>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+    <p class="sub">파일은 이 브라우저 안에서만 계산되고 외부로 전송되지 않습니다.</p>
+    <p id="msg" aria-live="polite"></p>
+  </div>
+  <div id="result" hidden>
+    <div class="card"><h2>항목별 통계</h2><div class="scroll"><table id="stats"></table></div></div>
+    <div class="card">
+      <h2>두 항목의 관계</h2>
+      <div class="pick">
+        <label>가로 항목 <select id="x"></select></label>
+        <label>세로 항목 <select id="y"></select></label>
+        <label>그룹을 나눌 기준값 <input type="number" id="cut" step="any"></label>
+      </div>
+      <div id="chart"></div>
+    </div>
+    <div class="card"><h2>그룹 비교</h2><div id="groups"></div></div>
+    <div class="card"><h2>결과 요약</h2><ol id="summary"></ol></div>
+    <div class="card"><h2>데이터 미리보기 (앞 5줄)</h2><div class="scroll"><table id="preview"></table></div></div>
+  </div>
+</section>
+
+<section id="contact" hidden><div class="card">
+  <h2>문의</h2>
+  <p>궁금한 점은 (담당자)에게 알려주세요.</p>
+</div></section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* 1. 로고: 같은 폴더에 logo.png가 있으면 사용하고, 없으면 기본 로고를 보여줍니다. */
+const DEFAULT_LOGO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="400" height="400"><rect width="40" height="40" rx="10" fill="#1f6fd1"/><path d="M10 29V20M20 29V11M30 29V16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>');
+document.querySelectorAll("img.logo").forEach(img => {
+  const fallback = () => { img.onerror = null; img.src = DEFAULT_LOGO; };
+  img.onerror = fallback;
+  if (img.complete && !img.naturalWidth) fallback();
+});
+
+/* 2. 카테고리 이동 */
+function showPage() {
+  const pages = [...document.querySelectorAll("main > section")];
+  const id = pages.some(p => "#" + p.id === location.hash) ? location.hash.slice(1) : "home";
+  pages.forEach(p => p.hidden = p.id !== id);
+  document.querySelectorAll("nav a").forEach(a =>
+    a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", showPage);
+showPage();
+
+/* 3. CSV 읽기 (따옴표, 빈칸, 엑셀 한글 파일 지원) */
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell.trim()); cell = ""; }
+    else if (c === "\n") { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  row.push(cell.trim()); rows.push(row);
+  return rows.filter(r => r.some(v => v !== ""));
+}
+function decode(buffer) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
+  catch { return new TextDecoder("euc-kr").decode(buffer); }
+}
+
+/* 4. 계산 */
+const isBlank = v => v === undefined || v === "";
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const fmt = n => String(Number(n.toFixed(2)));
+function correlation(p) {
+  const mx = mean(p.map(v => v[0])), my = mean(p.map(v => v[1]));
+  let a = 0, b = 0, c = 0;
+  p.forEach(([x, y]) => { a += (x - mx) * (y - my); b += (x - mx) ** 2; c += (y - my) ** 2; });
+  return b && c ? a / Math.sqrt(b * c) : null;
+}
+
+/* 5. 화면 표시 */
+let head = [], body = [];
+function message(text, error) { $("msg").textContent = text; $("msg").className = error ? "error" : ""; }
+function fillTable(table, rows) {
+  table.replaceChildren(...rows.map((r, i) => {
+    const tr = document.createElement("tr");
+    r.forEach(v => { const c = document.createElement(i ? "td" : "th"); c.textContent = v; tr.append(c); });
+    return tr;
+  }));
+}
+function load(text, name) {
+  $("result").hidden = true;
+  const rows = parseCSV(text);
+  if (rows.length < 2) return message("데이터가 없습니다. 첫 줄은 항목 이름, 둘째 줄부터 값을 넣어 주세요.", true);
+  head = rows[0]; body = rows.slice(1);
+  const numeric = head.map((_, i) => i).filter(i => {
+    const v = body.map(r => r[i]).filter(v => !isBlank(v));
+    return v.length && v.every(n => Number.isFinite(Number(n)));
+  });
+  if (numeric.length < 2) return message("숫자로 된 항목이 2개 이상 필요합니다.", true);
+  const blanks = body.reduce((s, r) => s + head.filter((_, i) => isBlank(r[i])).length, 0);
+  message(`${name}: ${body.length}줄, 빈칸 ${blanks}개`);
+  fillTable($("stats"), [["항목", "개수", "평균", "최소", "최대", "빈칸"], ...numeric.map(i => {
+    const v = body.map(r => r[i]).filter(v => !isBlank(v)).map(Number);
+    return [head[i], v.length, fmt(mean(v)), fmt(Math.min(...v)), fmt(Math.max(...v)), body.length - v.length];
+  })]);
+  fillTable($("preview"), [head, ...body.slice(0, 5).map(r => head.map((_, i) => isBlank(r[i]) ? "(빈칸)" : r[i]))]);
+  for (const id of ["x", "y"]) $(id).replaceChildren(...numeric.map(i => new Option(head[i], i)));
+  const find = (n, other) => numeric.includes(head.indexOf(n)) ? head.indexOf(n) : other;
+  $("x").value = find("공부시간", numeric[0]);
+  $("y").value = find("시험점수", numeric[1]);
+  $("result").hidden = false;
+  resetCut();
+}
+function resetCut() {
+  const i = +$("x").value;
+  $("cut").value = head[i] === "스마트폰시간" ? 5 : fmt(mean(body.map(r => r[i]).filter(v => !isBlank(v)).map(Number)));
+  draw();
+}
+function draw() {
+  const xi = +$("x").value, yi = +$("y").value, xn = head[xi], yn = head[yi];
+  const p = body.filter(r => !isBlank(r[xi]) && !isBlank(r[yi])).map(r => [Number(r[xi]), Number(r[yi])]);
+  if (!p.length) { $("chart").textContent = "두 항목이 모두 있는 줄이 없습니다."; $("groups").replaceChildren(); $("summary").replaceChildren(); return; }
+  drawChart(p, xn, yn);
+  const cut = $("cut").value === "" ? NaN : Number($("cut").value), box = $("groups");
+  const lines = [], r = p.length > 2 ? correlation(p) : null;
+  if (xi === yi) lines.push("서로 다른 두 항목을 골라 주세요.");
+  else if (r === null) lines.push("값이 모두 같거나 너무 적어 관계를 계산할 수 없어요.");
+  else lines.push(Math.abs(r) < 0.3 ? `${xn}과(와) ${yn} 사이에 뚜렷한 직선 관계는 보이지 않아요. (상관계수 ${fmt(r)})`
+    : `${xn} 값이 클수록 ${yn} 값이 ${r > 0 ? "큰" : "작은"} 편이에요. (상관계수 ${fmt(r)})`);
+  const low = p.filter(v => v[0] < cut).map(v => v[1]), high = p.filter(v => v[0] >= cut).map(v => v[1]);
+  box.replaceChildren();
+  if (low.length && high.length) {
+    const a = mean(low), b = mean(high), max = Math.max(Math.abs(a), Math.abs(b)) || 1;
+    [[`${xn} ${cut} 미만`, a, low.length], [`${xn} ${cut} 이상`, b, high.length]].forEach(([t, m, n]) => {
+      const d = document.createElement("div"); d.textContent = `${t} (${n}명): ${yn} 평균 ${fmt(m)}`;
+      const track = document.createElement("div"), bar = document.createElement("div");
+      track.className = "track"; bar.style.width = Math.abs(m) / max * 100 + "%"; track.append(bar); box.append(d, track);
+    });
+    lines.push(`두 그룹의 ${yn} 평균은 ${fmt(Math.abs(a - b))}만큼 차이 나요.`);
+  } else box.textContent = "기준값을 바꿔 두 그룹으로 나눠 주세요.";
+  lines.push("관계가 보여도 한쪽이 다른 쪽의 원인이라고 단정할 수는 없어요.");
+  $("summary").replaceChildren(...lines.map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
+}
+function drawChart(p, xn, yn) {
+  const W = 640, H = 380, L = 60, R = 20, T = 20, B = 55;
+  const range = k => { let a = Math.min(...p.map(v => v[k])), b = Math.max(...p.map(v => v[k])); const d = (b - a) * .08 || 1; return [a - d, b + d]; };
+  const [x0, x1] = range(0), [y0, y1] = range(1);
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("class", "chart"); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `${xn}과 ${yn}의 산점도, 점 ${p.length}개`);
+  const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; svg.append(e); return e; };
+  for (let i = 0; i <= 4; i++) {
+    const yv = y0 + (y1 - y0) * i / 4, xv = x0 + (x1 - x0) * i / 4;
+    add("line", { x1: L, x2: W - R, y1: Y(yv), y2: Y(yv), stroke: "#e3e8ee" });
+    add("text", { x: L - 8, y: Y(yv) + 5, "text-anchor": "end", "font-size": 14, fill: "#56606e" }, yv.toFixed(1));
+    add("text", { x: X(xv), y: H - B + 20, "text-anchor": "middle", "font-size": 14, fill: "#56606e" }, xv.toFixed(1));
+  }
+  add("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 15, fill: "#1c2430" }, xn);
+  add("text", { x: 16, y: (T + H - B) / 2, "text-anchor": "middle", "font-size": 15, fill: "#1c2430", transform: `rotate(-90 16 ${(T + H - B) / 2})` }, yn);
+  p.forEach(([x, y]) => { const c = add("circle", { cx: X(x), cy: Y(y), r: 6, fill: "#1f6fd1", "fill-opacity": .75 });
+    const t = document.createElementNS(NS, "title"); t.textContent = `${xn} ${x}, ${yn} ${y}`; c.append(t); });
+  $("chart").replaceChildren(svg);
+}
+
+/* 6. 버튼과 파일 */
+async function read(file) {
+  if (!file) return;
+  if (!/\.csv$/i.test(file.name)) { $("result").hidden = true; return message("CSV 파일만 올릴 수 있어요. 엑셀에서 'CSV'로 저장해 주세요.", true); }
+  try { load(decode(await file.arrayBuffer()), file.name); }
+  catch { message("파일을 읽지 못했습니다. 파일을 다시 확인해 주세요.", true); }
+}
+$("choose").onclick = () => $("file").click();
+$("file").onchange = e => { read(e.target.files[0]); e.target.value = ""; };
+$("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("over"); };
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("over"); read(e.dataTransfer.files[0]); };
+$("x").onchange = resetCut; $("y").onchange = draw; $("cut").oninput = draw;
+$("sample").onclick = () => load(SAMPLE, "연습 데이터(가상)");
+
+const SAMPLE = `번호,공부시간,수면시간,시험점수
+S01,3.2,7.1,74
+S02,4.5,6.4,86
+S03,2.0,7.8,61
+S04,5.4,5.9,79
+S05,3.8,6.8,76
+S06,1.5,8.2,58
+S07,6.0,5.6,92
+S08,2.8,7.4,75
+S09,4.1,6.5,71
+S10,5.0,6.2,84
+S11,2.4,7.6,64
+S12,4.8,,88
+S13,3.5,7.0,68
+S14,6.2,5.5,95
+S15,1.8,8.0,63
+S16,5.2,6.0,82
+S17,3.0,7.2,70
+S18,4.3,6.6,81
+S19,2.6,7.5,66
+S20,5.7,5.8,87
+S21,3.9,6.9,83
+S22,4.6,6.3,77
+S23,2.2,7.7,
+S24,6.5,5.3,91
+S25,3.4,7.1,72
+S26,4.9,6.1,89
+S27,1.2,8.4,55
+S28,5.5,5.7,94
+S29,3.7,6.7,74
+S30,4.2,6.4,80`;
+</script>
+</body>
+</html>
